@@ -20,7 +20,7 @@
     "icons": "python3 scripts/make-icon.py"
   },
   "devDependencies": {
-    "electron": "^39.0.0",
+    "electron": "^45.6.1",
     "electron-builder": "^26.0.0"
   },
   "build": {
