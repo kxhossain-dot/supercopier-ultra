@@ -1,0 +1,48 @@
+{
+  "name": "supercopier-ultra",
+  "productName": "Supercopier Ultra",
+  "version": "1.0.0",
+  "description": "A fast, safe file copier for Windows 11 with pause/resume, verification and a glass UI.",
+  "main": "src/main/main.js",
+  "author": "Your Name <you@example.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/YOUR-USERNAME/supercopier-ultra#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/YOUR-USERNAME/supercopier-ultra.git" },
+  "bugs": { "url": "https://github.com/YOUR-USERNAME/supercopier-ultra/issues" },
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "check": "node scripts/check-syntax.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win --x64 --publish never",
+    "icons": "python3 scripts/make-icon.py"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.supercopierultra.app",
+    "productName": "Supercopier Ultra",
+    "copyright": "Copyright (c) 2026 Supercopier Ultra contributors",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "package.json"],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Supercopier-Ultra-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "Supercopier-Ultra-Portable-${version}.${ext}" }
+  }
+}
